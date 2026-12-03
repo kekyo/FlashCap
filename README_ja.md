@@ -998,6 +998,12 @@ Apache-v2.
 
 ## 履歴
 
+* 1.14.0:
+  * LinuxでPipeWireを使ったカメラ撮影に対応しました。PipeWireに直接接続できるほか、制限された環境でのアプリでもCamera Portal経由でカメラの利用許可を得て撮影できます。 [#190](https://github.com/kekyo/FlashCap/issues/190) [#191](https://github.com/kekyo/FlashCap/pull/191)
+  * `IAsyncEnumerable<T>`を使えるターゲットに、デバイスを非同期に列挙する`EnumerateDescriptorsAsync()`と`GetDescriptorsAsync()`を追加しました。LinuxでPipeWireのカメラを列挙するには、この非同期APIを使います。V4L2のカメラも一覧に含まれます。
+  * Linuxでカメラの列挙時に必要な権限やライブラリが不足していても、ほかの方式で利用できるカメラを取得できるようになりました。
+  * PipeWireでの撮影中も、明るさや露出など、カメラが対応する設定を読み書きできます。Avaloniaサンプルでもこれらの設定を変更できます。
+  * 同じカメラへの操作が重なると、非同期ロックを待ったまま処理が完了しないことがある問題を修正しました。
 * 1.13.0:
   * デバイス制御APIを追加 [#185](https://github.com/kekyo/FlashCap/pull/185)
   * V4L2デバイス（アナログビデオキャプチャ）のフォーマットが正しく取得できない場合がある問題を修正 [#187](https://github.com/kekyo/FlashCap/pull/187)

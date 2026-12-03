@@ -1067,6 +1067,12 @@ Apache-v2.
 
 ## History
 
+* 1.14.0:
+  * Added PipeWire camera capture on Linux. Applications can connect to PipeWire directly or request camera access through the Camera Portal, even in restricted environments. [#190](https://github.com/kekyo/FlashCap/issues/190) [#191](https://github.com/kekyo/FlashCap/pull/191)
+  * Added `EnumerateDescriptorsAsync()` and `GetDescriptorsAsync()` on targets that support `IAsyncEnumerable<T>`. On Linux, PipeWire cameras require asynchronous enumeration. Both methods also list V4L2 cameras.
+  * Linux device enumeration now returns cameras from other available backends when one backend lacks the required permissions or libraries.
+  * Applications can now read and adjust supported PipeWire camera controls, such as brightness and exposure, during capture. These controls are also available in the Avalonia sample.
+  * Fixed a race condition that could leave concurrent operations on the same camera waiting indefinitely for a lock.
 * 1.13.0:
   * Added device control API [#185](https://github.com/kekyo/FlashCap/pull/185)
   * Fixed an issue where the format of V4L2 devices (analog video capture) might not be retrieved correctly [#187](https://github.com/kekyo/FlashCap/pull/187)
